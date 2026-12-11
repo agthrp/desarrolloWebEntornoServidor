@@ -1,0 +1,109 @@
+USE gestor_proyectos;
+INSERT INTO estados(nombre) VAlUES ('Sin comenzar');
+INSERT INTO estados(nombre) VAlUES ('En desarrollo');
+INSERT INTO estados(nombre) VAlUES ('En pruebas');
+INSERT INTO estados(nombre) VAlUES ('En validación');
+INSERT INTO estados(nombre) VAlUES ('Finalizada');
+
+INSERT INTO roles(nombre) VAlUES ('Administrador');
+INSERT INTO roles(nombre) VAlUES ('Usuario');
+
+INSERT INTO users(name, password, email,email_verified_at, role_id) VAlUES ('admin', '1234', 'gdhhhhhhhhhhr','1970-01-01 00:00:01', 1);
+INSERT INTO users(name, password, email,email_verified_at, role_id) VAlUES ('user', '1234', 'rhhhhhhhhtfrhfthtfthtthg','1970-02-01 00:00:01', 2);
+
+INSERT INTO tareas(nombre, estado_id, user_id) VAlUES ('Practica PHP', 1, 1);
+INSERT INTO tareas(nombre, estado_id, user_id) VAlUES ('Practica Java', 2, 2);
+INSERT INTO tareas(nombre, estado_id, user_id) VAlUES ('Practica Docker', 3, 1);
+INSERT INTO tareas(nombre, estado_id, user_id) VAlUES ('Practica React', 4, 2);
+INSERT INTO tareas(nombre, estado_id, user_id) VAlUES ('Practica PHP', 5, 2);
+
+return view('tareas.index', compact('tareas'));
+
+USE gestor_proyectos;
+INSERT INTO estados(nombre) VAlUES ('Sin comenzar');
+INSERT INTO estados(nombre) VAlUES ('En desarrollo');
+INSERT INTO estados(nombre) VAlUES ('En pruebas');
+INSERT INTO estados(nombre) VAlUES ('En validación');
+INSERT INTO estados(nombre) VAlUES ('Finalizada');
+
+INSERT INTO roles(nombre) VAlUES ('Administrador');
+INSERT INTO roles(nombre) VAlUES ('Usuario');
+
+INSERT INTO users(name, password, email,email_verified_at, role_id) VAlUES ('admin', '1234', 'gdhhhhhhhhhhr','1970-01-01 00:00:01', 1);
+INSERT INTO users(name, password, email,email_verified_at, role_id) VAlUES ('user', '1234', 'rhhhhhhhhtfrhfthtfthtthg','1970-02-01 00:00:01', 2);
+
+INSERT INTO tareas(nombre, estado_id, user_id) VAlUES ('Practica PHP', 1, 1);
+INSERT INTO tareas(nombre, estado_id, user_id) VAlUES ('Practica Java', 2, 2);
+INSERT INTO tareas(nombre, estado_id, user_id) VAlUES ('Practica Docker', 3, 1);
+INSERT INTO tareas(nombre, estado_id, user_id) VAlUES ('Practica React', 4, 2);
+INSERT INTO tareas(nombre, estado_id, user_id) VAlUES ('Practica PHP', 5, 2);
+
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Tarea;
+use Illuminate\Http\Request;
+
+class TareaController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        // Obtener todas las tareas
+        $tareas = Tarea::all();
+
+        // Cargar la vista
+        return view('tareas.index', compact('tareas'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        //
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        //
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(string $id)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        //
+    }
+}

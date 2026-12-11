@@ -1,0 +1,13 @@
+{
+    "recommendations": [
+        "bmewburn.vscode-intelephense-client",
+        "neilbrayfield.php-docblocker",
+        "xdebug.php-debug",
+        "humao.rest-client",
+        "ms-azuretools.vscode-containers",
+        "docker.docker",
+        "mtxr.sqltools",
+        "mtxr.sqltools-driver-mysql",
+        "mikestead.dotenv"
+    ]
+}

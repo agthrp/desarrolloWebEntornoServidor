@@ -1,0 +1,14 @@
+# Todas las etapas del gestor de tareas comparten el nombre de proyecto: al arrancar una,
+# sustituye a los contenedores de la anterior y no hay conflicto con los puertos.
+name: dwese-u4
+
+services:
+  web:
+    build: .
+    ports:
+      - "${HTTP_PORT:-8082}:80"
+    volumes:
+      # La aplicación se monta en /var/www/html; la raíz del servidor es su carpeta public/
+      - ../gestor-tareas:/var/www/html
+      # Directivas propias: se aplican al reiniciar (docker compose restart)
+      - ./php/dwese.ini:/usr/local/etc/php/conf.d/zz-dwese.ini

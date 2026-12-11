@@ -1,0 +1,13 @@
+# Dependencias descargadas con Composer
+vendor/
+
+# Configuración local y contraseñas
+.env
+config.local.php
+
+# Registros de errores
+*.log
+
+# Archivos del sistema
+Thumbs.db
+.DS_Store

@@ -1,0 +1,14 @@
+# Todos los ejemplos y ejercicios de la U3 comparten el nombre de proyecto: al arrancar uno,
+# sustituye al contenedor del anterior y no hay conflicto con el puerto.
+name: dwese-u3
+
+services:
+  web:
+    build: .
+    ports:
+      - "${HTTP_PORT:-8082}:80"
+    volumes:
+      # La carpeta del ejemplo es la raíz del servidor: http://localhost:8082/
+      - ../:/var/www/html
+      # Directivas propias: se aplican al reiniciar (docker compose restart)
+      - ./php/dwese.ini:/usr/local/etc/php/conf.d/zz-dwese.ini
